@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bloomshire Companion</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <img src="../../assets/icons/icon-48.png" alt="Companion" class="logo">
+        <div>
+          <h1 class="title">Bloomshire Companion</h1>
+          <div class="subtitle" id="game-time">Day --, --:--</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- License Activation Card (Asked in main extension when unactivated / expired) -->
+    <section class="card license-activation-card" id="popup-license-activation-card" style="display: none;">
+      <div class="license-card-header">
+        <span class="license-shield-icon">🔒</span>
+        <div>
+          <h2 class="license-card-title">Companion PRO Activation</h2>
+          <div class="license-card-sub" id="popup-license-sub">Enter your license pass key to unlock companion features</div>
+        </div>
+      </div>
+      <div class="license-input-box">
+        <label for="popup-license-key-input" class="license-input-label">License Key</label>
+        <div class="license-input-group">
+          <input type="text" id="popup-license-key-input" class="license-key-input" placeholder="BLM-XXXX-XXXX-XXXX" maxlength="19" autocomplete="off" spellcheck="false">
+          <button type="button" class="btn-activate-license" id="btn-popup-activate-license">Activate</button>
+        </div>
+        <div class="license-error-banner" id="popup-license-error" style="display: none;"></div>
+      </div>
+      <div class="license-card-footer">
+        <span class="license-hwid-text" id="popup-license-hwid">Device: ...</span>
+        <a href="https://gumroad.com" target="_blank" rel="noopener noreferrer" class="license-buy-link">Get a License Pass ↗</a>
+      </div>
+    </section>
+
+    <!-- Activated Companion Content: License & subscription only. All helper tools live in the in-game floating pill. -->
+    <div id="popup-activated-content">
+      <section class="settings-group license-mgmt-group" id="popup-license-dashboard">
+        <div class="setting-name" style="margin-bottom: 6px;">🔑 License &amp; Subscription</div>
+        <div class="license-mgmt-card">
+          <div class="license-mgmt-row">
+            <span>Status</span>
+            <span class="license-badge is-active" id="popup-license-status-badge">ACTIVE</span>
+          </div>
+          <div class="license-mgmt-row">
+            <span>Plan</span>
+            <b id="popup-license-plan-name">STANDARD PASS</b>
+          </div>
+          <div class="license-mgmt-row">
+            <span>Remaining</span>
+            <b class="license-countdown-text" id="popup-license-remaining">--</b>
+          </div>
+          <div class="license-mgmt-row">
+            <span>Device ID</span>
+            <span class="license-hwid-code" id="popup-license-hwid-code">--</span>
+          </div>
+          <div class="license-mgmt-actions">
+            <button type="button" class="btn-deactivate-license" id="btn-popup-deactivate-license">Deactivate / Transfer</button>
+            <a href="https://gumroad.com" target="_blank" rel="noopener noreferrer" class="license-renew-link">Renew Pass &nearr;</a>
+          </div>
+        </div>
+      </section>
+      <div class="footer-note">
+        Bloomshire Companion &bull; All helper tools live in the in-game floating pill on bloomshire.xyz
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,3597 @@
+/* overlay.css -- Unified In-Game Floating HUD Command Center */
+
+:root {
+  --bs-hud-opacity: 0.95;
+  --bs-hud-scale: 1.0;
+  --bs-bg-dark: rgba(11, 19, 48, var(--bs-hud-opacity, 0.95));
+  --bs-bg-card: rgba(26, 45, 102, 0.68);
+  --bs-bg-sub: rgba(6, 11, 30, 0.65);
+  --bs-gold: #ffcb4f;
+  --bs-gold-bright: #ffe082;
+  --bs-gold-glow: rgba(255, 203, 79, 0.4);
+  --bs-rain-blue: #64b5f6;
+  --bs-teal: #26a69a;
+  --bs-teal-light: #80cbc4;
+  --bs-red: #ef5350;
+  --bs-text-main: #e4e9ff;
+  --bs-text-muted: #9ba7d4;
+  --bs-border: rgba(255, 203, 79, 0.4);
+  --bs-border-subtle: rgba(172, 190, 255, 0.16);
+}
+
+/* ==========================================================================
+   Main Unified Floating HUD Shell
+   ========================================================================== */
+
+#bloomshire-unified-hud.bs-unified-hud {
+  position: fixed;
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  background: var(--bs-bg-dark);
+  background-image:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(26, 45, 102, 0.55) 0%, transparent 70%);
+  border: 1px solid var(--bs-border);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), 0 0 16px rgba(255, 203, 79, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--bs-text-main);
+  font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, monospace;
+  font-size: 12px;
+  line-height: 1.35;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: auto;
+  transform-origin: top left;
+  box-sizing: border-box;
+  transition: width 0.16s ease, box-shadow 0.2s ease;
+}
+
+#bloomshire-unified-hud.bs-unified-hud * {
+  box-sizing: border-box;
+}
+
+#bloomshire-unified-hud.is-compact,
+#bloomshire-unified-hud.is-pill {
+  width: max-content;
+  width: fit-content;
+  max-width: calc(100vw - 20px);
+  min-width: 0;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75), 0 0 12px rgba(255, 203, 79, 0.18);
+  overflow: hidden;
+}
+
+#bloomshire-unified-hud.is-expanded {
+  width: 820px;
+  max-width: calc(100vw - 20px);
+  border-radius: 14px;
+}
+
+#bloomshire-unified-hud.is-dragging {
+  transition: none;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85), 0 0 22px rgba(255, 203, 79, 0.3);
+}
+
+/* ==========================================================================
+   Draggable Header Bar & Compact Pills
+   ========================================================================== */
+
+#bloomshire-unified-hud .bs-hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  cursor: grab;
+  touch-action: none;
+}
+
+#bloomshire-unified-hud.is-dragging .bs-hud-header {
+  cursor: grabbing;
+}
+
+#bloomshire-unified-hud.is-expanded .bs-hud-header {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--bs-border-subtle);
+}
+
+#bloomshire-unified-hud.is-compact .bs-hud-header,
+#bloomshire-unified-hud.is-pill .bs-hud-header {
+  padding: 4px 6px 4px 12px;
+  padding-right: 10px;
+  gap: 8px;
+  min-height: 34px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+#bloomshire-unified-hud .bs-hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+#bloomshire-unified-hud .bs-hud-grip {
+  color: var(--bs-text-muted);
+  font-size: 12px;
+  letter-spacing: -1px;
+  opacity: 0.7;
+}
+
+#bloomshire-unified-hud .bs-hud-title {
+  font-weight: 700;
+  font-size: 12px;
+  color: #fff4e0;
+  white-space: nowrap;
+}
+
+#bloomshire-unified-hud .bs-hud-pill-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+#bloomshire-unified-hud .bs-hud-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(172, 190, 255, 0.2);
+  color: var(--bs-text-main);
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-hud-pill:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 203, 79, 0.45);
+}
+
+
+
+#bloomshire-unified-hud .bs-status-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #78909c;
+}
+
+#bloomshire-unified-hud .bs-pill-fish.active {
+  background: rgba(38, 166, 154, 0.24);
+  border-color: rgba(77, 208, 225, 0.65);
+  color: #e0f7fa;
+}
+
+#bloomshire-unified-hud .bs-pill-fish.active .bs-status-indicator {
+  background: #26a69a;
+  box-shadow: 0 0 6px #26a69a;
+}
+
+#bloomshire-unified-hud .bs-pill-fish.safety-paused {
+  background: rgba(239, 83, 80, 0.24);
+  border-color: rgba(239, 83, 80, 0.65);
+  color: #ffcdd2;
+}
+
+#bloomshire-unified-hud .bs-pill-fish.safety-paused .bs-status-indicator {
+  background: var(--bs-red);
+  box-shadow: 0 0 6px var(--bs-red);
+}
+
+#bloomshire-unified-hud .bs-task-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bs-gold);
+  color: #0b1330;
+  font-size: 10px;
+  font-weight: 800;
+  margin-left: 2px;
+}
+
+#bloomshire-unified-hud .bs-hud-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+#bloomshire-unified-hud .bs-hud-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 203, 79, 0.14);
+  border: 1px solid rgba(255, 203, 79, 0.4);
+  color: var(--bs-gold-bright);
+  font-size: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-hud-btn-icon:hover {
+  background: rgba(255, 203, 79, 0.28);
+  border-color: var(--bs-gold);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Safety & Action Notice Banners
+   ========================================================================== */
+
+#bloomshire-unified-hud .bs-hud-safety-banner {
+  background: rgba(211, 47, 47, 0.9);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 11px;
+  text-align: center;
+  padding: 5px 10px;
+  border-bottom: 1px solid rgba(255, 138, 128, 0.5);
+}
+
+#bloomshire-unified-hud .bs-hud-notice-banner {
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--bs-border-subtle);
+}
+
+#bloomshire-unified-hud .bs-hud-notice-banner.success {
+  background: rgba(38, 166, 154, 0.25);
+  color: #b2dfdb;
+}
+
+#bloomshire-unified-hud .bs-hud-notice-banner.error {
+  background: rgba(239, 83, 80, 0.25);
+  color: #ffcdd2;
+}
+
+/* ==========================================================================
+   Expanded Dashboard Body, Quick Sail & Navigation Tabs
+   ========================================================================== */
+
+#bloomshire-unified-hud .bs-hud-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px 12px;
+  max-height: 78vh;
+  overflow: visible;
+}
+
+#bloomshire-unified-hud .bs-sail-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(26, 45, 102, 0.75), rgba(13, 31, 74, 0.85));
+  border: 1px solid rgba(100, 181, 246, 0.35);
+  flex-wrap: wrap;
+}
+
+#bloomshire-unified-hud .bs-sail-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  min-width: 0;
+}
+
+#bloomshire-unified-hud .bs-sail-loc-label {
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-sail-info b {
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#bloomshire-unified-hud .bs-sail-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+#bloomshire-unified-hud .bs-sail-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 203, 79, 0.5);
+  background: rgba(255, 203, 79, 0.16);
+  color: #fff9ed;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-sail-action-btn:hover:not(:disabled) {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+#bloomshire-unified-hud .bs-sail-action-btn.to-home {
+  border-color: rgba(255, 203, 79, 0.6);
+  background: rgba(255, 203, 79, 0.2);
+  color: #fff9ed;
+}
+
+#bloomshire-unified-hud .bs-sail-action-btn.to-bloomshire {
+  border-color: rgba(38, 166, 154, 0.55);
+  background: rgba(38, 166, 154, 0.22);
+  color: var(--bs-teal-light);
+}
+
+#bloomshire-unified-hud .bs-checkpoint-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(0, 0, 0, 0.22);
+  padding: 1px 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#bloomshire-unified-hud .bs-sail-action-btn.to-checkpoint {
+  border-color: rgba(168, 85, 247, 0.55);
+  background: rgba(168, 85, 247, 0.22);
+  color: #e9d5ff;
+}
+
+#bloomshire-unified-hud .bs-checkpoint-set-btn {
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid rgba(14, 165, 233, 0.5);
+  background: rgba(14, 165, 233, 0.25);
+  color: #bae6fd;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-checkpoint-set-btn:hover:not(:disabled) {
+  background: rgba(14, 165, 233, 0.45);
+  transform: translateY(-1px);
+}
+
+#bloomshire-unified-hud .bs-checkpoint-set-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#bloomshire-unified-hud .bs-pill-godmode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  background: rgba(59, 130, 246, 0.15);
+  color: #bfdbfe;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-pill-godmode-btn:hover {
+  background: rgba(59, 130, 246, 0.32);
+  border-color: rgba(59, 130, 246, 0.75);
+  color: #dbeafe;
+  transform: translateY(-1px);
+}
+
+#bloomshire-unified-hud .bs-pill-godmode-btn.is-active {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: rgba(16, 185, 129, 0.75);
+  color: #a7f3d0;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.35);
+  text-shadow: 0 0 4px rgba(16, 185, 129, 0.5);
+}
+
+#bloomshire-unified-hud .bs-pill-godmode-btn.is-active:hover {
+  background: rgba(16, 185, 129, 0.4);
+  border-color: rgba(16, 185, 129, 0.95);
+  color: #ecfdf5;
+}
+
+#bloomshire-unified-hud .bs-pill-recall-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.22);
+  color: #fef3c7;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-pill-recall-btn:hover:not(:disabled) {
+  background: rgba(245, 158, 11, 0.38);
+  transform: translateY(-1px);
+}
+
+#bloomshire-unified-hud .bs-pill-recall-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#bloomshire-unified-hud .bs-pill-recall-btn.is-confirming {
+  background: rgba(239, 68, 68, 0.35);
+  border-color: rgba(239, 68, 68, 0.85);
+  color: #fee2e2;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+}
+
+#bloomshire-unified-hud .bs-pill-tp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.22);
+  color: #e0f2fe;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-pill-tp-btn:hover:not(:disabled),
+#bloomshire-unified-hud .bs-pill-tp-btn.is-open {
+  background: rgba(56, 189, 248, 0.38);
+  transform: translateY(-1px);
+}
+
+#bloomshire-unified-hud .bs-pill-tp-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#bloomshire-unified-hud .bs-pill-tp-menu {
+  left: auto;
+  right: 0;
+  z-index: 2147483646;
+}
+
+#bloomshire-unified-hud .bs-sail-action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Tab Navigation */
+#bloomshire-unified-hud .bs-hud-nav-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  #bloomshire-unified-hud .bs-hud-nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  background: rgba(0, 0, 0, 0.28);
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid rgba(172, 190, 255, 0.12);
+}
+
+#bloomshire-unified-hud .bs-hud-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--bs-text-muted);
+  padding: 5px 2px;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-hud-tab:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+#bloomshire-unified-hud .bs-hud-tab.active {
+  background: rgba(255, 203, 79, 0.18);
+  border-color: rgba(255, 203, 79, 0.45);
+  color: #fff4e0;
+}
+
+#bloomshire-unified-hud .bs-hud-tab-content-wrap {
+  overflow-y: auto;
+  max-height: 410px;
+  padding-right: 2px;
+}
+
+#bloomshire-unified-hud .bs-hud-tab-content-wrap::-webkit-scrollbar {
+  width: 5px;
+}
+
+#bloomshire-unified-hud .bs-hud-tab-content-wrap::-webkit-scrollbar-thumb {
+  background: rgba(255, 203, 79, 0.3);
+  border-radius: 999px;
+}
+
+#bloomshire-unified-hud .bs-hud-panel {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#bloomshire-unified-hud .bs-hud-panel.active {
+  display: flex;
+}
+
+/* Custom Coordinate Teleport Tab */
+#bloomshire-unified-hud #bs-panel-custom-tp.active,
+#bloomshire-unified-hud #bs-panel-custom_tp.active {
+  display: flex;
+}
+
+#bloomshire-unified-hud .bs-custom-tp-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bs-bg-card);
+  border: 1px solid var(--bs-border-subtle);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+#bloomshire-unified-hud .bs-tp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#bloomshire-unified-hud .bs-tp-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: #fff4e0;
+}
+
+#bloomshire-unified-hud .bs-tp-btn-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(38, 166, 154, 0.2);
+  border: 1px solid rgba(38, 166, 154, 0.5);
+  color: #e0f2f1;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-tp-btn-current:hover:not(:disabled) {
+  background: rgba(38, 166, 154, 0.35);
+  border-color: #26a69a;
+}
+
+#bloomshire-unified-hud .bs-tp-btn-current:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#bloomshire-unified-hud .bs-tp-inputs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+#bloomshire-unified-hud .bs-tp-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#bloomshire-unified-hud .bs-tp-input-group label {
+  font-size: 11px;
+  color: var(--bs-text-muted);
+  font-weight: 600;
+}
+
+#bloomshire-unified-hud .bs-tp-input-group input {
+  background: rgba(6, 11, 30, 0.7);
+  border: 1px solid var(--bs-border-subtle);
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: #ffffff;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-tp-input-group input:focus {
+  border-color: var(--bs-gold);
+}
+
+#bloomshire-unified-hud .bs-tp-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+#bloomshire-unified-hud .bs-tp-btn-exec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, rgba(255, 203, 79, 0.3) 0%, rgba(245, 158, 11, 0.2) 100%);
+  border: 1px solid var(--bs-gold);
+  color: #fff4e0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-tp-btn-exec:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(255, 203, 79, 0.45) 0%, rgba(245, 158, 11, 0.35) 100%);
+  box-shadow: 0 0 10px rgba(255, 203, 79, 0.3);
+}
+
+#bloomshire-unified-hud .bs-tp-btn-exec:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#bloomshire-unified-hud .bs-tp-btn-waypoint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, rgba(38, 166, 154, 0.35) 0%, rgba(77, 208, 225, 0.25) 100%);
+  border: 1px solid rgba(77, 208, 225, 0.6);
+  color: #e0f7fa;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-tp-btn-waypoint:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(38, 166, 154, 0.5) 0%, rgba(77, 208, 225, 0.4) 100%);
+  box-shadow: 0 0 10px rgba(77, 208, 225, 0.3);
+}
+
+#bloomshire-unified-hud .bs-tp-btn-waypoint:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#bloomshire-unified-hud .bs-tp-status {
+  font-size: 11px;
+  color: var(--bs-text-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   1. Angling Studio Tab
+   ========================================================================== */
+
+#bloomshire-unified-hud .bs-feature-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bs-bg-sub);
+  border: 1px solid var(--bs-border-subtle);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+#bloomshire-unified-hud .bs-feature-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bs-teal-light);
+}
+
+/* Features tab -- instrument cards, the same card language as the Bosses tab */
+#bloomshire-unified-hud .bs-features-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#bloomshire-unified-hud .bs-feat-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--bs-bg-sub);
+  border: 1px solid var(--bs-border-subtle);
+  border-radius: 12px;
+}
+
+#bloomshire-unified-hud .bs-feat-summary-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bs-teal-light);
+}
+
+#bloomshire-unified-hud .bs-feat-summary-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-feat-summary-count {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--bs-text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#bloomshire-unified-hud .bs-feat-summary-count b {
+  font-size: 16px;
+  color: var(--bs-text-main, #fff);
+  font-variant-numeric: tabular-nums;
+}
+
+#bloomshire-unified-hud .bs-features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(268px, 1fr));
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+  gap: 10px;
+}
+
+#bloomshire-unified-hud .bs-feat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  background: var(--bs-bg-card);
+  border: 1px solid var(--bs-border-subtle);
+  border-left: 2px solid transparent;
+  border-radius: 14px;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+#bloomshire-unified-hud .bs-feat-card.is-active {
+  border-left-color: var(--bs-teal-light);
+  background: var(--bs-bg-sub);
+}
+
+#bloomshire-unified-hud .bs-feat-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--bs-border-subtle);
+}
+
+#bloomshire-unified-hud .bs-feat-tag {
+  flex: 0 0 auto;
+  padding: 3px 6px;
+  border: 1px solid var(--bs-border-subtle);
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-feat-card-id {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#bloomshire-unified-hud .bs-feat-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--bs-text-main, #fff);
+}
+
+#bloomshire-unified-hud .bs-feat-card-sub {
+  overflow: hidden;
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--bs-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#bloomshire-unified-hud .bs-feat-badge {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border: 1px solid var(--bs-border-subtle);
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-feat-badge.is-on {
+  border-color: var(--bs-teal-light);
+  background: var(--bs-teal-light);
+  color: #06120d;
+}
+
+#bloomshire-unified-hud .bs-feat-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#bloomshire-unified-hud .bs-feat-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 6px 8px;
+  background: rgba(6, 11, 30, 0.55);
+  border-radius: 8px;
+}
+
+#bloomshire-unified-hud .bs-feat-stat b {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--bs-text-main, #fff);
+  font-variant-numeric: tabular-nums;
+}
+
+#bloomshire-unified-hud .bs-feat-stat span {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-feat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#bloomshire-unified-hud .bs-feat-actions .bs-hero-action-btn {
+  flex: 1 1 120px;
+  min-height: 34px;
+}
+
+#bloomshire-unified-hud .bs-feat-actions .bs-hero-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+#bloomshire-unified-hud .bs-feat-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 20px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--bs-border-subtle);
+}
+
+#bloomshire-unified-hud .bs-feat-state {
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--bs-text-muted);
+  overflow-wrap: anywhere;
+}
+
+#bloomshire-unified-hud .bs-feat-state.is-live { color: var(--bs-teal-light); }
+#bloomshire-unified-hud .bs-feat-state.is-warn { color: var(--bs-gold); }
+
+#bloomshire-unified-hud .bs-feat-head-control {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+#bloomshire-unified-hud .bs-feat-head-switch { cursor: pointer; }
+
+#bloomshire-unified-hud .bs-switch input:focus-visible + .bs-slider {
+  outline: 2px solid var(--bs-gold-bright);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  #bloomshire-unified-hud .bs-feat-stats {
+    grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  }
+}
+
+#bloomshire-unified-hud .bs-shroomies-status {
+  font-size: 11px;
+  color: var(--bs-text-muted);
+  background: var(--bs-bg-card);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-height: 14px;
+}
+
+#bloomshire-unified-hud .bs-shroomies-empty {
+  font-size: 11px;
+  color: var(--bs-text-muted);
+  background: var(--bs-bg-card);
+  border: 1px dashed var(--bs-border-subtle);
+  border-radius: 10px;
+  padding: 14px 12px;
+  text-align: center;
+}
+
+#bloomshire-unified-hud .bs-tab-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(38, 166, 154, 0.2), rgba(13, 23, 56, 0.8));
+  border: 1px solid rgba(77, 208, 225, 0.4);
+}
+
+#bloomshire-unified-hud .bs-tab-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#bloomshire-unified-hud .bs-tab-hero-icon {
+  font-size: 22px;
+}
+
+#bloomshire-unified-hud .bs-tab-hero-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e0f7fa;
+}
+
+#bloomshire-unified-hud .bs-tab-hero-sub {
+  font-size: 11px;
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .text-teal {
+  color: var(--bs-teal-light);
+}
+
+#bloomshire-unified-hud .text-gold {
+  color: var(--bs-gold);
+}
+
+#bloomshire-unified-hud .bs-hero-action-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: none;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-hero-action-btn.btn-start {
+  background: linear-gradient(135deg, #26a69a, #00897b);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(38, 166, 154, 0.35);
+}
+
+#bloomshire-unified-hud .bs-hero-action-btn.btn-stop {
+  background: linear-gradient(135deg, #ef5350, #c62828);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(239, 83, 80, 0.35);
+}
+
+#bloomshire-unified-hud .bs-stats-card {
+  background: var(--bs-bg-card);
+  border: 1px solid var(--bs-border-subtle);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+#bloomshire-unified-hud .bs-stats-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bs-text-muted);
+  margin-bottom: 8px;
+}
+
+#bloomshire-unified-hud .bs-btn-link {
+  background: none;
+  border: none;
+  color: var(--bs-gold);
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#bloomshire-unified-hud .bs-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+#bloomshire-unified-hud .bs-stat-box {
+  background: var(--bs-bg-sub);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 7px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+#bloomshire-unified-hud .bs-stat-num {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  font-family: ui-monospace, monospace;
+}
+
+#bloomshire-unified-hud .bs-stat-lbl {
+  font-size: 10px;
+  color: var(--bs-text-muted);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   Shared Controls: Settings Groups, Sliders & Switches
+   ========================================================================== */
+
+#bloomshire-unified-hud .bs-settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bs-bg-card);
+  border: 1px solid var(--bs-border-subtle);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+#bloomshire-unified-hud .bs-setting-slider-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#bloomshire-unified-hud .bs-slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#bloomshire-unified-hud .bs-slider-header b {
+  color: var(--bs-gold);
+  font-family: ui-monospace, monospace;
+}
+
+#bloomshire-unified-hud .bs-range-slider {
+  width: 100%;
+  accent-color: var(--bs-gold);
+  cursor: pointer;
+}
+
+#bloomshire-unified-hud .bs-shroomies-energy-input {
+  width: 64px;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.25);
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+#bloomshire-unified-hud .bs-shroomies-energy-input:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 1px;
+}
+#bloomshire-unified-hud .bs-farm-select {
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.25);
+  color: inherit;
+  font: inherit;
+}
+#bloomshire-unified-hud .bs-farm-select:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 1px;
+}
+#bloomshire-unified-hud .bs-farm-select:disabled {
+  opacity: 0.5;
+}
+#bloomshire-unified-hud .bs-farm-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#bloomshire-unified-hud .bs-farm-actions .bs-hero-action-btn {
+  flex: 1 1 0;
+  min-width: 88px;
+  text-align: center;
+}
+#bloomshire-unified-hud .bs-farm-actions .bs-hero-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+#bloomshire-unified-hud .bs-farm-actions .bs-hero-action-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 2px;
+}
+#bloomshire-unified-hud .bs-mode-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#bloomshire-unified-hud .bs-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  user-select: none;
+}
+#bloomshire-unified-hud .bs-mode-pill:hover {
+  border-color: var(--bs-gold);
+}
+#bloomshire-unified-hud .bs-mode-pill:has(input:checked) {
+  border-color: var(--bs-gold);
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--bs-gold);
+  font-weight: 600;
+}
+#bloomshire-unified-hud .bs-mode-pill input {
+  accent-color: var(--bs-gold);
+  margin: 0;
+  cursor: pointer;
+}
+#bloomshire-unified-hud .bs-mode-pill input:disabled {
+  cursor: not-allowed;
+}
+#bloomshire-unified-hud .bs-slider-hint {
+  font-size: 10px;
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#bloomshire-unified-hud .bs-setting-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+#bloomshire-unified-hud .bs-setting-desc {
+  font-size: 10px;
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-setting-subcard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#bloomshire-unified-hud .bs-num-pair {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+#bloomshire-unified-hud .bs-num-sep {
+  font-size: 11px;
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-num-input {
+  width: 46px;
+  height: 24px;
+  padding: 0 5px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+
+#bloomshire-unified-hud .bs-switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+#bloomshire-unified-hud .bs-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+#bloomshire-unified-hud .bs-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  transition: 0.2s;
+}
+
+#bloomshire-unified-hud .bs-slider:before {
+  position: absolute;
+  content: '';
+  height: 14px;
+  width: 14px;
+  left: 2px;
+  bottom: 2px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+
+#bloomshire-unified-hud .bs-switch input:checked + .bs-slider {
+  background-color: var(--bs-gold);
+  border-color: var(--bs-gold-bright);
+}
+
+#bloomshire-unified-hud .bs-switch input:checked + .bs-slider:before {
+  transform: translateX(16px);
+  background-color: #0b1330;
+}
+
+/* ==========================================================================
+   2. Weather Radar Tab
+   ========================================================================== */
+
+#bloomshire-unified-hud .bs-weather-hero {
+  background: var(--bs-bg-card);
+  border: 1px solid var(--bs-border);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+#bloomshire-unified-hud .bs-weather-hero.is-raining {
+  border-color: rgba(100, 181, 246, 0.65);
+  background: linear-gradient(180deg, rgba(25, 65, 120, 0.65), rgba(13, 28, 68, 0.8));
+}
+
+#bloomshire-unified-hud .bs-weather-hero-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+#bloomshire-unified-hud .bs-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b6e36f;
+  box-shadow: 0 0 6px #b6e36f;
+}
+
+#bloomshire-unified-hud .bs-status-dot.raining {
+  background: var(--bs-rain-blue);
+  box-shadow: 0 0 8px var(--bs-rain-blue);
+}
+
+#bloomshire-unified-hud .bs-timer-box {
+  margin: 4px 0 10px;
+}
+
+#bloomshire-unified-hud .bs-timer-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-timer-val {
+  font-size: 24px;
+  font-weight: 800;
+  font-family: ui-monospace, monospace;
+  color: #fff9ed;
+}
+
+#bloomshire-unified-hud .bs-metrics-row {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid var(--bs-border-subtle);
+  padding-top: 8px;
+  font-size: 11px;
+}
+
+#bloomshire-unified-hud .bs-metrics-row span {
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-forecast-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-forecast-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#bloomshire-unified-hud .bs-forecast-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--bs-border-subtle);
+}
+
+#bloomshire-unified-hud .bs-forecast-row.is-today {
+  border-color: rgba(255, 203, 79, 0.45);
+  background: rgba(255, 203, 79, 0.07);
+}
+
+#bloomshire-unified-hud .bs-forecast-day {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+#bloomshire-unified-hud .bs-forecast-sub {
+  font-size: 10px;
+  color: var(--bs-text-muted);
+}
+
+/* ==========================================================================
+   Tags & Badges
+   ========================================================================== */
+
+#bloomshire-unified-hud .bs-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+#bloomshire-unified-hud .bs-tag-rain {
+  background: rgba(100, 181, 246, 0.2);
+  color: #90caf9;
+  border: 1px solid rgba(100, 181, 246, 0.4);
+}
+
+#bloomshire-unified-hud .bs-tag-dry {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-zone-tag {
+  background: rgba(100, 181, 246, 0.15);
+  color: #90caf9;
+  border: 1px solid rgba(100, 181, 246, 0.3);
+}
+
+#bloomshire-unified-hud .bs-tool-ready {
+  background: rgba(76, 175, 80, 0.16);
+  color: #a5d6a7;
+  border: 1px solid rgba(76, 175, 80, 0.35);
+}
+
+#bloomshire-unified-hud .bs-tool-missing {
+  background: rgba(244, 67, 54, 0.16);
+  color: #ef9a9a;
+  border: 1px solid rgba(244, 67, 54, 0.35);
+}
+
+#bloomshire-unified-hud .bs-recipe-tip {
+  background: rgba(255, 183, 77, 0.16);
+  color: #ffe082;
+  border: 1px solid rgba(255, 183, 77, 0.35);
+}
+
+/* ==========================================================================
+   3. Daily Tasks & Solvers Tab
+   ========================================================================== */
+
+#bloomshire-unified-hud .bs-task-summary-card {
+  background: var(--bs-bg-card);
+  border: 1px solid var(--bs-border);
+  border-radius: 10px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#bloomshire-unified-hud .bs-task-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+#bloomshire-unified-hud .bs-fp-breakdown {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--bs-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#bloomshire-unified-hud .bs-fp-breakdown-title {
+  font-size: 10px;
+  color: var(--bs-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+#bloomshire-unified-hud .bs-fp-breakdown-empty {
+  font-size: 10px;
+  color: var(--bs-text-muted);
+  line-height: 1.35;
+}
+
+#bloomshire-unified-hud .bs-fp-breakdown-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+#bloomshire-unified-hud .bs-fp-action-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bs-bg-sub);
+  border: 1px solid var(--bs-border-subtle);
+  font-size: 10px;
+  color: var(--bs-text-main);
+}
+
+#bloomshire-unified-hud .bs-fp-action-chip b {
+  color: #4fd1a5;
+  font-variant-numeric: tabular-nums;
+}
+
+#bloomshire-unified-hud .bs-fp-recent-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+#bloomshire-unified-hud .bs-fp-recent-item {
+  font-size: 10px;
+  color: var(--bs-text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+#bloomshire-unified-hud .bs-task-bar-bg {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#bloomshire-unified-hud .bs-task-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffcb4f, #ffb300);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+#bloomshire-unified-hud .bs-bonus-card {
+  background: rgba(255, 203, 79, 0.1);
+  border: 1px solid var(--bs-gold);
+  border-radius: 10px;
+  padding: 9px 10px;
+  text-align: center;
+  font-size: 11px;
+}
+
+#bloomshire-unified-hud .bs-bonus-card.claimed {
+  background: rgba(38, 166, 154, 0.14);
+  border-color: rgba(38, 166, 154, 0.45);
+  color: var(--bs-teal-light);
+  font-weight: 600;
+}
+
+#bloomshire-unified-hud .bs-bonus-card.pending {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--bs-border-subtle);
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-bonus-title {
+  font-weight: 700;
+  color: var(--bs-gold);
+  margin-bottom: 7px;
+}
+
+#bloomshire-unified-hud .bs-bonus-actions {
+  display: flex;
+  gap: 8px;
+}
+
+#bloomshire-unified-hud .bs-bonus-btn {
+  flex: 1;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: none;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+#bloomshire-unified-hud .bs-seeds-btn {
+  background: linear-gradient(135deg, #66bb6a, #43a047);
+}
+
+#bloomshire-unified-hud .bs-gold-btn {
+  background: linear-gradient(135deg, #ffa726, #fb8c00);
+}
+
+#bloomshire-unified-hud .bs-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+#bloomshire-unified-hud .bs-task-empty {
+  text-align: center;
+  color: var(--bs-text-muted);
+  padding: 16px 8px;
+  font-size: 11px;
+}
+
+#bloomshire-unified-hud .bs-task-item {
+  background: var(--bs-bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#bloomshire-unified-hud .bs-task-item.is-done {
+  border-color: rgba(38, 166, 154, 0.45);
+  background: rgba(38, 166, 154, 0.09);
+}
+
+#bloomshire-unified-hud .bs-task-item.is-done .bs-task-bar-fill {
+  background: linear-gradient(90deg, #26a69a, #80cbc4);
+}
+
+#bloomshire-unified-hud .bs-task-item-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+#bloomshire-unified-hud .bs-task-stars {
+  color: var(--bs-gold);
+  font-weight: 700;
+}
+
+#bloomshire-unified-hud .bs-task-fp {
+  color: var(--bs-teal-light);
+  margin-left: 4px;
+}
+
+#bloomshire-unified-hud .bs-task-status {
+  font-weight: 700;
+}
+
+#bloomshire-unified-hud .bs-task-item.is-done .bs-task-status {
+  color: var(--bs-teal);
+}
+
+#bloomshire-unified-hud .bs-task-desc {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+#bloomshire-unified-hud .bs-task-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+#bloomshire-unified-hud .bs-task-action-row {
+  margin-top: 3px;
+}
+
+#bloomshire-unified-hud .bs-quick-action-btn {
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(255, 203, 79, 0.24), rgba(255, 179, 0, 0.34));
+  border: 1px solid rgba(255, 203, 79, 0.55);
+  color: #fff4e0;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-quick-action-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(255, 203, 79, 0.4), rgba(255, 179, 0, 0.5));
+  border-color: var(--bs-gold);
+}
+
+#bloomshire-unified-hud .bs-quick-action-btn.disabled,
+#bloomshire-unified-hud .bs-quick-action-btn:disabled {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #78909c;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   4. Energy & FP Telemetry Tab
+   ========================================================================== */
+
+#bloomshire-unified-hud .bs-energy-card,
+#bloomshire-unified-hud .bs-bracket-card {
+  background: var(--bs-bg-card);
+  border: 1px solid var(--bs-border-subtle);
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#bloomshire-unified-hud .bs-energy-header,
+#bloomshire-unified-hud .bs-bracket-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+#bloomshire-unified-hud .bs-energy-badge {
+  color: var(--bs-gold);
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}
+
+#bloomshire-unified-hud .bs-energy-badge.is-full {
+  color: var(--bs-teal-light);
+}
+
+#bloomshire-unified-hud .bs-energy-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#bloomshire-unified-hud .bs-energy-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #26a69a, #ffcb4f);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+#bloomshire-unified-hud .bs-energy-metrics,
+#bloomshire-unified-hud .bs-bracket-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+}
+
+#bloomshire-unified-hud .bs-energy-metrics span,
+#bloomshire-unified-hud .bs-bracket-info span {
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-bracket-tip {
+  font-size: 10px;
+  color: var(--bs-text-muted);
+  background: var(--bs-bg-sub);
+  padding: 7px 9px;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   5. Settings Tab (Dock Presets & Hotkeys)
+   ========================================================================== */
+
+#bloomshire-unified-hud .bs-setting-dock-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#bloomshire-unified-hud .bs-dock-btn-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+#bloomshire-unified-hud .bs-btn-dock {
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--bs-bg-sub);
+  border: 1px solid var(--bs-border-subtle);
+  color: var(--bs-text-main);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-btn-dock:hover {
+  border-color: var(--bs-gold);
+  color: var(--bs-gold-bright);
+  background: rgba(255, 203, 79, 0.12);
+}
+
+#bloomshire-unified-hud .bs-hud-update-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  margin-top: 4px;
+  background: rgba(255, 203, 79, 0.14);
+  border: 1px solid rgba(255, 203, 79, 0.45);
+  border-radius: 8px;
+  font-size: 11px;
+  color: var(--bs-text-main);
+}
+
+#bloomshire-unified-hud .bs-update-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+#bloomshire-unified-hud .bs-update-info b {
+  color: var(--bs-gold-bright);
+  font-size: 11px;
+}
+
+#bloomshire-unified-hud .bs-update-info span {
+  font-size: 10px;
+  color: var(--bs-text-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#bloomshire-unified-hud .bs-update-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+#bloomshire-unified-hud .bs-update-download-btn {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 203, 79, 0.65);
+  background: rgba(255, 203, 79, 0.2);
+  color: var(--bs-gold-bright);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#bloomshire-unified-hud .bs-update-download-btn:hover {
+  background: rgba(255, 203, 79, 0.35);
+}
+
+#bloomshire-unified-hud .bs-update-dismiss-btn {
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--bs-border-subtle);
+  background: transparent;
+  color: var(--bs-text-sub);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+#bloomshire-unified-hud .bs-hotkey-guide {
+  background: var(--bs-bg-sub);
+  border: 1px solid var(--bs-border-subtle);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+}
+
+#bloomshire-unified-hud .bs-hotkey-row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-hotkey-row b {
+  color: var(--bs-gold);
+  font-family: ui-monospace, monospace;
+}
+
+/* ==========================================================================
+   Floating Celebration Toast Banner
+   ========================================================================== */
+
+#bloomshire-toast-banner.bs-toast-banner {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 1000000;
+  background: rgba(11, 19, 48, 0.96);
+  border: 1px solid var(--bs-gold);
+  border-radius: 999px;
+  padding: 9px 18px;
+  color: #fff9ed;
+  font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75), 0 0 16px rgba(255, 203, 79, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#bloomshire-toast-banner.bs-toast-banner.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+/* ==========================================================================
+   General Store Orders Module Styles (#bloomshire-unified-hud)
+   ========================================================================== */
+
+#bloomshire-unified-hud .bs-pill-orders {
+  color: #ffde7a;
+}
+
+#bloomshire-unified-hud .bs-orders-summary-card {
+  margin-bottom: 8px;
+}
+
+#bloomshire-unified-hud .bs-orders-batch-row {
+  margin-top: 8px;
+}
+
+#bloomshire-unified-hud .bs-orders-batch-row .bs-quick-action-btn {
+  width: 100%;
+}
+
+#bloomshire-unified-hud .bs-filter-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+#bloomshire-unified-hud .bs-filter-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--bs-border-subtle);
+  border-radius: 999px;
+  padding: 3px 10px;
+  color: var(--bs-text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-filter-chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+#bloomshire-unified-hud .bs-filter-chip.active {
+  background: rgba(255, 203, 79, 0.2);
+  border-color: var(--bs-gold);
+  color: var(--bs-gold);
+}
+
+#bloomshire-unified-hud .bs-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#bloomshire-unified-hud .bs-order-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--bs-border-subtle);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.18s ease;
+}
+
+#bloomshire-unified-hud .bs-order-item.is-ready {
+  border-color: rgba(62, 207, 142, 0.5);
+  background: rgba(62, 207, 142, 0.05);
+}
+
+#bloomshire-unified-hud .bs-order-item.is-ready .bs-task-bar-fill {
+  background: linear-gradient(90deg, #3ecf8e, #6ee7b7);
+}
+
+#bloomshire-unified-hud .bs-order-item.is-done {
+  opacity: 0.5;
+  border-style: dashed;
+}
+
+#bloomshire-unified-hud .bs-order-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#bloomshire-unified-hud .bs-order-item-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #fff;
+}
+
+#bloomshire-unified-hud .bs-order-count {
+  background: rgba(255, 203, 79, 0.15);
+  color: var(--bs-gold);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+#bloomshire-unified-hud .bs-order-reward {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+#bloomshire-unified-hud .bs-order-gold {
+  color: var(--bs-gold);
+  font-weight: 700;
+}
+
+#bloomshire-unified-hud .bs-order-progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+
+#bloomshire-unified-hud .bs-order-stock-label {
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-order-stock-label b {
+  color: #fff;
+}
+
+#bloomshire-unified-hud .bs-order-ready {
+  background: rgba(62, 207, 142, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(62, 207, 142, 0.35);
+}
+
+#bloomshire-unified-hud .bs-order-missing {
+  background: rgba(248, 113, 113, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+#bloomshire-unified-hud .bs-order-done {
+  background: rgba(148, 163, 184, 0.15);
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+#bloomshire-unified-hud .bs-order-source-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+}
+
+#bloomshire-unified-hud .bs-source-category {
+  background: rgba(172, 190, 255, 0.12);
+  color: #acbeff;
+  border: 1px solid rgba(172, 190, 255, 0.25);
+}
+
+#bloomshire-unified-hud .bs-order-hint {
+  color: var(--bs-text-muted);
+  font-style: italic;
+  font-size: 10px;
+}
+
+#bloomshire-unified-hud .bs-btn-deliver-order {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Consolidated Both Tab (#bs-panel-both)
+   ========================================================================== */
+
+#bloomshire-unified-hud #bs-panel-both {
+  display: none;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+#bloomshire-unified-hud #bs-panel-both.active {
+  display: flex;
+}
+
+#bloomshire-unified-hud .bs-both-subpanel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#bloomshire-unified-hud .bs-both-divider {
+  width: 1px;
+  align-self: stretch;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  margin: 0 4px;
+}
+
+/* ==========================================================================
+   Bosses Helper Tab (#bs-panel-bosses)
+   ========================================================================== */
+
+#bloomshire-unified-hud #bs-panel-bosses {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#bloomshire-unified-hud #bs-panel-bosses.active {
+  display: flex;
+}
+
+#bloomshire-unified-hud .bs-bosses-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#bloomshire-unified-hud .bs-bosses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+#bloomshire-unified-hud .bs-boss-card {
+  background: rgba(18, 24, 38, 0.72);
+  border: 1px solid rgba(172, 190, 255, 0.16);
+  border-radius: 9px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-boss-card:hover {
+  border-color: rgba(255, 203, 79, 0.35);
+  transform: translateY(-1px);
+}
+
+#bloomshire-unified-hud .bs-boss-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+#bloomshire-unified-hud .bs-boss-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#bloomshire-unified-hud .bs-boss-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+#bloomshire-unified-hud .bs-boss-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#bloomshire-unified-hud .bs-boss-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff4e0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#bloomshire-unified-hud .bs-boss-location {
+  font-size: 10px;
+  color: var(--bs-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#bloomshire-unified-hud .bs-boss-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#bloomshire-unified-hud .bs-boss-badge.ready {
+  background: rgba(34, 197, 94, 0.22);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.45);
+}
+
+#bloomshire-unified-hud .bs-boss-badge.is-cooldown {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+}
+
+#bloomshire-unified-hud .bs-boss-tactics {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+#bloomshire-unified-hud .bs-boss-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+#bloomshire-unified-hud .bs-weapon-tag {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+#bloomshire-unified-hud .bs-weapon-tag.weakness {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+}
+
+#bloomshire-unified-hud .bs-weapon-tag.immunity {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+  border: 1px solid rgba(252, 165, 165, 0.35);
+}
+
+#bloomshire-unified-hud .bs-boss-cooldown-bar-wrap {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 3px 0 1px 0;
+}
+
+#bloomshire-unified-hud .bs-boss-cooldown-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #10b981);
+  transition: width 0.3s ease;
+}
+
+#bloomshire-unified-hud .bs-boss-chest-tag {
+  font-size: 10px;
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+#bloomshire-unified-hud .bs-boss-chest-tag.claimed-full {
+  color: #94a3b8;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+#bloomshire-unified-hud .bs-boss-chest-tag.claimed-partial {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+#bloomshire-unified-hud .bs-boss-chest-tag.claimed-none {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+#bloomshire-unified-hud .bs-boss-loot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+#bloomshire-unified-hud .bs-boss-loot-tag {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+#bloomshire-unified-hud .bs-boss-loot-tag.fp {
+  background: rgba(168, 85, 247, 0.15);
+  color: #c084fc;
+  border: 1px solid rgba(192, 132, 252, 0.3);
+}
+
+#bloomshire-unified-hud .bs-boss-loot-tag.seeds {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+#bloomshire-unified-hud .bs-boss-loot-tag.gold {
+  background: rgba(234, 179, 8, 0.15);
+  color: #fde047;
+  border: 1px solid rgba(253, 224, 71, 0.3);
+}
+
+#bloomshire-unified-hud .bs-boss-tip {
+  font-size: 10px;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+
+#bloomshire-unified-hud .bs-boss-actions {
+  display: flex;
+  gap: 6px;
+}
+
+#bloomshire-unified-hud .bs-btn-move-boss {
+  width: 100%;
+}
+
+#bloomshire-unified-hud .bs-boss-pos-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding: 4px 6px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+#bloomshire-unified-hud .bs-boss-coord-badge {
+  font-size: 11px;
+  font-family: monospace;
+  color: #a7f3d0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#bloomshire-unified-hud .bs-boss-coord-badge i {
+  font-size: 9px;
+  text-transform: uppercase;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-style: normal;
+}
+
+#bloomshire-unified-hud .bs-boss-coord-badge.custom i {
+  background: rgba(245, 158, 11, 0.25);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+#bloomshire-unified-hud .bs-boss-coord-badge.default i {
+  background: rgba(148, 163, 184, 0.15);
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+#bloomshire-unified-hud .bs-boss-pos-btns {
+  display: flex;
+  gap: 4px;
+}
+
+#bloomshire-unified-hud .bs-btn-set-spot,
+#bloomshire-unified-hud .bs-btn-reset-spot {
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-btn-set-spot {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+#bloomshire-unified-hud .bs-btn-set-spot:hover {
+  background: #0369a1;
+}
+
+#bloomshire-unified-hud .bs-btn-reset-spot {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+#bloomshire-unified-hud .bs-btn-reset-spot:hover {
+  background: rgba(239, 68, 68, 0.35);
+}
+
+/* ==========================================================================
+   God Mode / Invulnerability Banner
+   ========================================================================== */
+
+#bloomshire-unified-hud .bs-godmode-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-radius: 9px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  margin-bottom: 8px;
+}
+
+#bloomshire-unified-hud .bs-godmode-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#bloomshire-unified-hud .bs-godmode-badge-icon {
+  font-size: 20px;
+  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.6));
+}
+
+#bloomshire-unified-hud .bs-godmode-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #93c5fd;
+}
+
+#bloomshire-unified-hud .bs-godmode-desc {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+#bloomshire-unified-hud .bs-pill-stat {
+  font-size: 10px;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+#bloomshire-unified-hud .bs-pill-stat.highlight-green {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.18);
+  font-weight: 700;
+}
+
+#bloomshire-unified-hud .bs-alert-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+#bloomshire-unified-hud .bs-alert-badge.amber {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+}
+
+#bloomshire-unified-hud .bs-alert-badge.red {
+  background: rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+  border: 1px solid rgba(252, 165, 165, 0.5);
+  animation: bs-pulse-glow 1.5s infinite ease-in-out;
+}
+
+#bloomshire-unified-hud .bs-alert-badge.green {
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+#bloomshire-unified-hud .bs-crop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+#bloomshire-unified-hud .bs-crop-row {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+#bloomshire-unified-hud .bs-crop-row.is-stalled {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.06);
+}
+
+#bloomshire-unified-hud .bs-crop-row.is-withered {
+  border-color: rgba(239, 68, 68, 0.3);
+  opacity: 0.7;
+}
+
+#bloomshire-unified-hud .bs-crop-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#bloomshire-unified-hud .bs-crop-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+#bloomshire-unified-hud .bs-crop-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+#bloomshire-unified-hud .bs-crop-badge.growing {
+  background: rgba(56, 189, 248, 0.15);
+  color: #7dd3fc;
+}
+
+#bloomshire-unified-hud .bs-crop-badge.ripe {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+
+#bloomshire-unified-hud .bs-crop-badge.needs-water {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+#bloomshire-unified-hud .bs-crop-badge.withered {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+#bloomshire-unified-hud .bs-crop-progress-bg {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#bloomshire-unified-hud .bs-crop-progress-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+#bloomshire-unified-hud .bs-crop-progress-fill.growing {
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+}
+
+#bloomshire-unified-hud .bs-crop-progress-fill.ripe {
+  background: linear-gradient(90deg, #10b981, #4ade80);
+}
+
+#bloomshire-unified-hud .bs-crop-progress-fill.needs-water {
+  background: #f59e0b;
+}
+
+#bloomshire-unified-hud .bs-crop-progress-fill.withered {
+  background: #64748b;
+}
+
+#bloomshire-unified-hud .bs-crop-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+#bloomshire-unified-hud .bs-crop-vip {
+  color: #facc15;
+  font-weight: 700;
+  font-size: 9px;
+}
+
+/* ============================================================
+   FEATURE 020: LICENSE LOCKOUT MODAL & SUBSCRIPTION STATUS
+   ============================================================ */
+
+#bloomshire-unified-hud .bs-license-lockout-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(10, 10, 18, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px;
+  border-radius: inherit;
+  box-sizing: border-box;
+}
+
+#bloomshire-unified-hud .bs-license-modal-card {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+#bloomshire-unified-hud .bs-license-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+#bloomshire-unified-hud .bs-license-shield-icon {
+  font-size: 28px;
+  line-height: 1;
+  filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.6));
+}
+
+#bloomshire-unified-hud .bs-license-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 8px rgba(168, 85, 247, 0.4);
+}
+
+#bloomshire-unified-hud .bs-license-subtitle {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+#bloomshire-unified-hud .bs-license-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#bloomshire-unified-hud .bs-license-input-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #cbd5e1;
+  text-align: left;
+}
+
+#bloomshire-unified-hud .bs-license-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+#bloomshire-unified-hud .bs-license-key-input {
+  flex: 1;
+  height: 32px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 6px;
+  color: #f8fafc;
+  font-family: monospace, inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 10px;
+  text-align: center;
+  letter-spacing: 1px;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-license-key-input:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+}
+
+#bloomshire-unified-hud .bs-license-activate-btn {
+  height: 32px;
+  padding: 0 14px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: 1px solid rgba(16, 185, 129, 0.8);
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-license-activate-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #059669, #047857);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+  transform: translateY(-1px);
+}
+
+#bloomshire-unified-hud .bs-license-activate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#bloomshire-unified-hud .bs-license-error-msg {
+  font-size: 10px;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: 4px;
+  padding: 4px 8px;
+  line-height: 1.3;
+}
+
+#bloomshire-unified-hud .bs-license-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  color: #64748b;
+  padding: 0 4px;
+}
+
+#bloomshire-unified-hud .bs-license-buy-link {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-license-buy-link:hover {
+  color: #7dd3fc;
+  text-decoration: underline;
+}
+
+/* Settings tab license card */
+#bloomshire-unified-hud .bs-license-settings-group {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#bloomshire-unified-hud .bs-license-status-card {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+#bloomshire-unified-hud .bs-license-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+#bloomshire-unified-hud .bs-license-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+#bloomshire-unified-hud .bs-license-badge.is-active {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.6);
+  color: #6ee7b7;
+}
+
+#bloomshire-unified-hud .bs-license-badge.is-warning {
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(245, 158, 11, 0.6);
+  color: #fde047;
+}
+
+#bloomshire-unified-hud .bs-license-badge.is-expired {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.6);
+  color: #fca5a5;
+}
+
+#bloomshire-unified-hud .bs-license-countdown-val {
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+#bloomshire-unified-hud .bs-license-countdown-val.is-warning {
+  color: #f59e0b;
+}
+
+#bloomshire-unified-hud .bs-license-hwid-code {
+  font-family: monospace;
+  font-size: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1px 4px;
+  border-radius: 3px;
+  color: #94a3b8;
+}
+
+#bloomshire-unified-hud .bs-license-actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#bloomshire-unified-hud .bs-license-deactivate-btn {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+#bloomshire-unified-hud .bs-license-deactivate-btn:hover {
+  background: rgba(239, 68, 68, 0.3);
+  border-color: rgba(239, 68, 68, 0.7);
+}
+
+#bloomshire-unified-hud .bs-license-renew-link {
+  font-size: 10px;
+  font-weight: 600;
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+#bloomshire-unified-hud .bs-license-renew-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------------- Autofarm (Environment tab) ---------------- */
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   Floating Pill: Live FP Readout (states: idle / running / capped / error)
+   ========================================================================== */
+#bloomshire-unified-hud .bs-pill-fp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--bs-border-subtle);
+  border-radius: 10px;
+  background: var(--bs-bg-sub);
+  font-family: ui-monospace, 'Cascadia Mono', Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  min-height: 22px;
+  user-select: none;
+}
+#bloomshire-unified-hud .bs-pill-fp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bs-text-muted);
+  box-shadow: 0 0 6px rgba(155, 167, 212, 0.5);
+  transition: background 200ms ease-out, box-shadow 200ms ease-out;
+}
+#bloomshire-unified-hud .bs-pill-fp-val {
+  color: var(--bs-text-main);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#bloomshire-unified-hud .bs-pill-fp-gain {
+  margin-left: 4px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(79, 209, 165, 0.22);
+  color: #4fd1a5;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+#bloomshire-unified-hud .bs-pill-fp[data-state='running'] .bs-pill-fp-gain {
+  color: #6ee7c2;
+}
+#bloomshire-unified-hud .bs-pill-fp[data-state='running'] .bs-pill-fp-dot {
+  background: #4fd1a5;
+  box-shadow: 0 0 8px rgba(79, 209, 165, 0.8);
+}
+#bloomshire-unified-hud .bs-pill-fp[data-state='running'] .bs-pill-fp-val {
+  color: #4fd1a5;
+}
+#bloomshire-unified-hud .bs-pill-fp[data-state='capped'] .bs-pill-fp-dot {
+  background: var(--bs-gold);
+  box-shadow: 0 0 8px var(--bs-gold-glow);
+}
+#bloomshire-unified-hud .bs-pill-fp[data-state='capped'] .bs-pill-fp-val {
+  color: var(--bs-gold);
+}
+#bloomshire-unified-hud .bs-pill-fp[data-state='error'] .bs-pill-fp-dot {
+  background: var(--bs-red);
+  box-shadow: 0 0 8px rgba(239, 83, 80, 0.8);
+}
+#bloomshire-unified-hud .bs-pill-fp[data-state='error'] .bs-pill-fp-val {
+  color: var(--bs-red);
+}
+
+/* ==========================================================================
+   Expanded Panel: License & subscription only
+   ========================================================================== */
+#bloomshire-unified-hud .bs-license-panel {
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 20px;
+  overflow-y: auto;
+}
+#bloomshire-unified-hud .bs-license-eyebrow {
+  font-family: ui-monospace, 'Cascadia Mono', Menlo, monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--bs-text-muted);
+  text-align: center;
+}
+#bloomshire-unified-hud .bs-license-headline {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #f2f6fb;
+  text-align: center;
+}
+#bloomshire-unified-hud .bs-license-footnote {
+  font-family: ui-monospace, 'Cascadia Mono', Menlo, monospace;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--bs-text-muted);
+  text-align: center;
+  padding: 0 8px;
+}
+
+/* Town Teleporter dropdown */
+#bloomshire-unified-hud .bs-town-tp-group {
+  position: relative;
+  display: inline-flex;
+}
+
+#bloomshire-unified-hud .bs-town-tp-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 296px;
+  background: #10141b;
+  border: 1px solid rgba(79, 209, 165, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  padding: 6px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(140px, 1fr));
+  gap: 4px;
+  z-index: 1000002;
+}
+
+#bloomshire-unified-hud .bs-town-tp-item[data-town='bloomshire'] {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+#bloomshire-unified-hud .bs-town-tp-item {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #e6ecf5;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  padding: 9px 10px;
+  min-height: 36px;
+  cursor: pointer;
+  transition: background 120ms ease-out, border-color 120ms ease-out;
+}
+
+#bloomshire-unified-hud .bs-town-tp-item:hover,
+#bloomshire-unified-hud .bs-town-tp-item:focus-visible {
+  background: rgba(79, 209, 165, 0.16);
+  border-color: rgba(79, 209, 165, 0.4);
+  outline: none;
+}
+
+#bloomshire-unified-hud .bs-sail-action-btn.is-open {
+  background: rgba(79, 209, 165, 0.22);
+  border-color: rgba(79, 209, 165, 0.6);
+}
+
+/* Town TP confirmation modal (page-level, outside the HUD) */
+.bs-tp-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 14, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2147483646;
+}
+
+.bs-tp-confirm-modal {
+  width: min(340px, calc(100vw - 32px));
+  background: #10141b;
+  border: 1px solid rgba(79, 209, 165, 0.4);
+  border-radius: 12px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
+  padding: 18px;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  color: #e6ecf5;
+}
+
+.bs-tp-confirm-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f2f6fb;
+  margin-bottom: 8px;
+}
+
+.bs-tp-confirm-body {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #b6c2d4;
+  margin-bottom: 16px;
+}
+
+.bs-tp-confirm-body b {
+  color: #4fd1a5;
+}
+
+.bs-tp-confirm-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.bs-tp-confirm-cancel,
+.bs-tp-confirm-ok {
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  border-radius: 9px;
+  padding: 9px 14px;
+  min-height: 40px;
+  cursor: pointer;
+  transition: filter 120ms ease-out, background 120ms ease-out;
+}
+
+.bs-tp-confirm-cancel {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(182, 194, 212, 0.35);
+  color: #e6ecf5;
+}
+
+.bs-tp-confirm-ok {
+  background: #4fd1a5;
+  border: 1px solid #4fd1a5;
+  color: #0b1210;
+}
+
+.bs-tp-confirm-cancel:hover,
+.bs-tp-confirm-ok:hover {
+  filter: brightness(1.12);
+}
+
+.bs-tp-confirm-cancel:focus-visible,
+.bs-tp-confirm-ok:focus-visible {
+  outline: 2px solid #4fd1a5;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   ☰ Tools: floating tool deck opened from the pill
+   ========================================================================== */
+
+#bloomshire-unified-hud .bs-pill-tools-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 203, 79, 0.45);
+  background: rgba(255, 203, 79, 0.14);
+  color: #ffe9b8;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#bloomshire-unified-hud .bs-pill-tools-btn:hover {
+  background: rgba(255, 203, 79, 0.3);
+  border-color: rgba(255, 203, 79, 0.75);
+  color: #fff4e0;
+  transform: translateY(-1px);
+}
+
+#bloomshire-unified-hud .bs-pill-tools-btn[aria-expanded='true'] {
+  background: rgba(255, 203, 79, 0.4);
+  border-color: var(--bs-gold);
+  color: #1a1206;
+}
+
+#bloomshire-unified-hud.is-tool-open {
+  overflow: visible;
+  border-radius: 14px;
+}
+
+#bloomshire-unified-hud .bs-hud-tool-deck {
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  flex-direction: column;
+  gap: 10px;
+  width: min(720px, calc(100vw - 20px));
+  max-height: min(72vh, 620px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 12px 12px;
+  background: var(--bs-bg-dark);
+  border: 1px solid var(--bs-border);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 203, 79, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+#bloomshire-unified-hud .bs-hud-tool-deck.opens-up {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+#bloomshire-unified-hud .bs-hud-tool-deck .bs-bosses-grid {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+#bloomshire-unified-hud .bs-hud-tool-deck::-webkit-scrollbar {
+  width: 5px;
+}
+
+#bloomshire-unified-hud .bs-hud-tool-deck::-webkit-scrollbar-thumb {
+  background: rgba(255, 203, 79, 0.3);
+  border-radius: 999px;
+}
+
+#bloomshire-unified-hud .bs-tool-deck-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--bs-border-subtle);
+}
+
+#bloomshire-unified-hud .bs-tool-deck-title {
+  flex: 1 1 auto;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--bs-text-main);
+}
+
+#bloomshire-unified-hud .bs-tool-deck-state {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-tool-deck-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1px solid var(--bs-border-subtle);
+  background: transparent;
+  color: var(--bs-text-main);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#bloomshire-unified-hud .bs-tool-deck-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--bs-border);
+}
+
+/* Shroomies target picker: one tick per mushroom and butterfly species */
+#bloomshire-unified-hud .bs-multi {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+#bloomshire-unified-hud .bs-multi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 9px;
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.92);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  user-select: none;
+}
+#bloomshire-unified-hud .bs-multi-head::after {
+  content: '\25BE';
+  font-size: 10px;
+  color: var(--bs-text-muted);
+}
+#bloomshire-unified-hud .bs-multi.is-open .bs-multi-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--bs-gold);
+}
+#bloomshire-unified-hud .bs-multi-head:hover {
+  color: var(--bs-gold);
+}
+#bloomshire-unified-hud .bs-multi-head:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: -2px;
+}
+#bloomshire-unified-hud .bs-multi-menu[hidden] {
+  display: none;
+}
+#bloomshire-unified-hud .bs-multi-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 9px 8px;
+  max-height: min(52vh, 400px);
+  overflow-y: auto;
+}
+#bloomshire-unified-hud .bs-multi-group {
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bs-teal-light);
+}
+#bloomshire-unified-hud .bs-multi-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+}
+#bloomshire-unified-hud .bs-multi-item input {
+  accent-color: var(--bs-gold);
+  margin: 0;
+  cursor: pointer;
+}
+#bloomshire-unified-hud .bs-multi-item:hover span {
+  color: var(--bs-gold);
+}
+#bloomshire-unified-hud .bs-multi-note {
+  font-size: 10px;
+  color: var(--bs-text-muted);
+}
+#bloomshire-unified-hud .bs-multi-item.is-locked {
+  cursor: default;
+  opacity: 0.5;
+}
+#bloomshire-unified-hud .bs-multi-item.is-locked:hover span {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+#bloomshire-unified-hud .bs-slider-header {
+  color: var(--bs-text-main);
+}
+
+#bloomshire-unified-hud .bs-shroomies-radar {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--bs-bg-sub);
+  border: 1px solid var(--bs-border-subtle);
+  font-size: 10px;
+  color: var(--bs-text-muted);
+}
+
+#bloomshire-unified-hud .bs-radar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--bs-text-main);
+}
+
+#bloomshire-unified-hud .bs-radar-row.in-range b {
+  color: #4fd1a5;
+}
+
+#bloomshire-unified-hud .bs-radar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#bloomshire-unified-hud .bs-radar-map {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+}
+
+#bloomshire-unified-hud .bs-radar-list {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+#bloomshire-unified-hud .bs-radar-modal {
+  margin-top: 6px;
+  width: 280px;
+  background: var(--bs-bg-card);
+  border: 1px solid var(--bs-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+}
+
+#bloomshire-unified-hud .bs-radar-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--bs-text-main);
+  margin-bottom: 6px;
+}
+
+#bloomshire-unified-hud .bs-radar-modal-close {
+  background: none;
+  border: 0;
+  color: var(--bs-text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 4px;
+}
+
+#bloomshire-unified-hud .bs-radar-modal-close:hover {
+  color: var(--bs-text-main);
+}
+
+#bs-forage-radar-modal.bs-radar-standalone {
+  position: fixed;
+  top: 50%;
+  left: 18px;
+  transform: translateY(-50%);
+  z-index: 2147483647;
+  width: 280px;
+  background: rgba(15, 22, 46, 0.96);
+  border: 1px solid rgba(139, 155, 214, 0.4);
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  color: #e6ecff;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  backdrop-filter: blur(8px);
+}
+#bs-forage-radar-modal .bs-radar-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  cursor: grab;
+  user-select: none;
+}
+#bs-forage-radar-modal .bs-radar-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#bs-forage-radar-modal .bs-radar-pill {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #9ba7d4;
+  cursor: pointer;
+}
+#bs-forage-radar-modal .bs-radar-pill.is-on {
+  background: rgba(79, 209, 165, 0.2);
+  border-color: rgba(79, 209, 165, 0.6);
+  color: #4fd1a5;
+}
+#bs-forage-radar-modal .bs-radar-modal-close {
+  background: none;
+  border: 0;
+  color: #9ba7d4;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 4px;
+}
+#bs-forage-radar-modal .bs-radar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#bs-forage-radar-modal .bs-radar-map {
+  width: 108px;
+  height: 108px;
+  flex-shrink: 0;
+}
+#bs-forage-radar-modal .bs-radar-list {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+}
+#bs-forage-radar-modal .bs-radar-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 4px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#bs-forage-radar-modal .bs-radar-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+#bs-forage-radar-modal .bs-radar-row.in-range b {
+  color: #4fd1a5;
+}
+#bs-forage-radar-modal .bs-radar-modal-foot {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 10px;
+  color: #9ba7d4;
+}
+
+#bloomshire-unified-hud .bs-freeze-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#bloomshire-unified-hud .bs-freeze-grid .bs-godmode-banner {
+  min-width: 0;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+#bloomshire-unified-hud .bs-freeze-grid .bs-godmode-info {
+  min-width: 0;
+  flex: 1;
+}
